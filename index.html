@@ -1,184 +1,470 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zeyad Nader Mohamady | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>Zeyad Nader | CS Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    :root { --bg:#070b14; --card:#0f172a; --hover:#162038; --border:rgba(56,189,248,.18); --primary:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
-    * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
-    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    body::before { content:""; position:fixed; top:-140px; left:50%; transform:translateX(-50%); width:700px; height:420px; background:radial-gradient(circle,rgba(56,189,248,.15) 0%,transparent 70%); pointer-events:none; z-index:-1; }
-    nav { position:sticky; top:0; z-index:99; background:rgba(7,11,20,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
-    .nav-wrap { max-width:1080px; margin:auto; padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-size:1.35rem; font-weight:800; color:var(--text); text-decoration:none; }
-    .logo span { color:var(--primary); }
-    .nav-links { display:flex; gap:1.5rem; list-style:none; }
-    .nav-links a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; }
-    .nav-links a:hover { color:var(--primary); }
-    .container { max-width:1080px; margin:auto; padding:0 1.5rem; }
-    section { padding:4.5rem 0; }
-    .tag-top { display:block; font-size:.75rem; font-weight:800; letter-spacing:1.8px; color:var(--primary); margin-bottom:.4rem; }
-    h2.title { font-size:2rem; font-weight:800; margin-bottom:2rem; }
-    .hero { padding:6rem 0 4.5rem; text-align:center; }
-    .badge { display:inline-block; padding:.35rem 1rem; border-radius:99px; background:rgba(56,189,248,.1); border:1px solid var(--border); color:var(--primary); font-size:.78rem; font-weight:700; letter-spacing:1.4px; margin-bottom:1.2rem; }
-    .hero h1 { font-size:clamp(2.5rem,6vw,4rem); font-weight:800; background:linear-gradient(135deg,#fff 30%,#38bdf8 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:.6rem; }
-    .hero h3 { color:var(--primary); font-size:1.25rem; margin-bottom:1rem; }
-    .hero p { max-width:640px; margin:0 auto 1rem; color:var(--muted); }
-    .quote { font-style:italic; color:#cbd5e1; font-size:.92rem; margin-bottom:2rem; }
-    .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; }
-    .btn { padding:.75rem 1.4rem; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; transition:.2s; cursor:pointer; border:none; }
-    .btn-primary { background:linear-gradient(135deg,#38bdf8,#0284c7); color:#04101d; }
-    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(56,189,248,.3); }
-    .btn-outline { background:var(--card); color:var(--text); border:1px solid var(--border); }
-    .btn-outline:hover { border-color:var(--primary); transform:translateY(-2px); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.3rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; transition:.25s; }
-    .card:hover { transform:translateY(-4px); border-color:var(--primary); background:var(--hover); }
-    .num { font-size:.82rem; font-weight:800; color:var(--primary); display:block; margin-bottom:.35rem; }
-    .stat-num { font-size:2.1rem; font-weight:800; color:var(--primary); }
-    .card h3 { font-size:1.22rem; margin-bottom:.5rem; }
-    .card p { color:var(--muted); font-size:.93rem; margin-bottom:1rem; }
-    .pills { display:flex; flex-wrap:wrap; gap:.45rem; }
-    .pill { padding:.3rem .75rem; border-radius:8px; background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.22); color:#e0f2fe; font-size:.8rem; font-weight:600; }
-    .contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; }
-    .c-link { display:block; padding:1.1rem; border-radius:12px; background:var(--card); border:1px solid var(--border); text-decoration:none; color:var(--text); margin-bottom:.9rem; }
-    .c-link:hover { border-color:var(--primary); }
-    .c-link small { display:block; color:var(--primary); font-weight:700; font-size:.75rem; }
-    input, textarea { width:100%; padding:.75rem .95rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:inherit; margin:.35rem 0 1rem; }
-    input:focus, textarea:focus { outline:none; border-color:var(--primary); }
-    footer { border-top:1px solid var(--border); padding:2rem 0; text-align:center; color:var(--muted); font-size:.88rem; }
-    footer a { color:var(--primary); text-decoration:none; font-weight:700; }
-    @media(max-width:768px){ .nav-links{display:none;} .contact-grid{grid-template-columns:1fr;} }
+    :root {
+      --bg: #060913; --surface: #0d1324; --card: #111930; --border: rgba(99, 102, 241, 0.22);
+      --primary: #3b82f6; --secondary: #8b5cf6; --cyan: #38bdf8; --text: #f8fafc; --muted: #94a3b8;
+      --nav: rgba(6, 9, 19, 0.88);
+    }
+    body.light {
+      --bg: #f4f6fb; --surface: #e9eef8; --card: #ffffff; --border: rgba(59, 130, 246, 0.2);
+      --primary: #2563eb; --secondary: #7c3aed; --cyan: #0284c7; --text: #0f172a; --muted: #475569;
+      --nav: rgba(255, 255, 255, 0.92);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--text);
+      line-height: 1.65;
+      transition: background .25s, color .25s;
+    }
+    nav { position: sticky; top: 0; z-index: 100; background: var(--nav); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-wrap { max-width: 1160px; margin: auto; padding: .85rem 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--text); }
+    .logo-badge { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; padding: .38rem .65rem; border-radius: 10px; font-size: .92rem; }
+    .logo-info strong { display: block; font-size: .95rem; line-height: 1.15; }
+    .logo-info span { font-size: .74rem; color: var(--cyan); font-weight: 700; }
+    .menu { display: flex; gap: 1.15rem; list-style: none; }
+    .menu a { color: var(--muted); text-decoration: none; font-size: .84rem; font-weight: 600; transition: .2s; }
+    .menu a:hover { color: var(--cyan); }
+    .controls { display: flex; align-items: center; gap: .45rem; }
+    .c-btn { padding: .42rem .78rem; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: .38rem; transition: .2s; }
+    .c-btn.accent { background: linear-gradient(135deg, rgba(59,130,246,.18), rgba(139,92,246,.18)); border-color: var(--primary); color: var(--cyan); }
+    .c-btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+
+    .container { max-width: 1120px; margin: auto; padding: 0 1.2rem; }
+    section { padding: 3.6rem 0; }
+    .eyebrow { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: 1.5px; color: var(--cyan); text-transform: uppercase; margin-bottom: .35rem; }
+    .heading { font-size: 1.8rem; font-weight: 800; margin-bottom: 1.7rem; }
+
+    /* Hero + Avatar */
+    .hero { padding: 3.4rem 0 2rem; text-align: center; }
+    .avatar-ring {
+      width: 132px; height: 132px; margin: 0 auto 1.1rem; border-radius: 50%; padding: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--cyan));
+      box-shadow: 0 12px 32px rgba(59, 130, 246, 0.3);
+    }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%; background: var(--card); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--cyan);
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .id-chip { display: inline-flex; align-items: center; gap: .55rem; padding: .38rem .95rem; border-radius: 99px; background: var(--card); border: 1px solid var(--border); font-size: .8rem; font-weight: 700; color: var(--cyan); margin-bottom: .9rem; }
+    .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.3rem); font-weight: 800; background: linear-gradient(135deg, var(--text) 35%, var(--cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: .4rem; }
+    .hero-sub { font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: .9rem; }
+    .hero-desc { max-width: 670px; margin: 0 auto 1.6rem; color: var(--muted); font-size: .96rem; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 2.2rem; }
+    .btn { padding: .72rem 1.3rem; border-radius: 11px; font-weight: 700; font-size: .88rem; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; transition: .2s; }
+    .btn.primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border: none; }
+    .btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
+
+    .bento-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .9rem; text-align: start; }
+    .bento-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.15rem; display: flex; align-items: center; gap: .85rem; }
+    .bento-ico { width: 42px; height: 42px; border-radius: 10px; background: rgba(59,130,246,.14); color: var(--cyan); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .bento-box small { display: block; font-size: .74rem; color: var(--muted); }
+    .bento-box strong { font-size: .95rem; }
+
+    /* Sleek Certificate Showcase */
+    .cert-showcase {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.6rem;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.8rem;
+      align-items: center;
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.25);
+    }
+    .cert-frame {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: .65rem;
+      cursor: zoom-in;
+      overflow: hidden;
+      transition: .25s;
+    }
+    .cert-frame:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .cert-frame img { width: 100%; height: auto; border-radius: 9px; display: block; }
+    .zoom-hint {
+      position: absolute; bottom: 14px; right: 14px;
+      background: rgba(6, 9, 19, 0.82); color: #fff;
+      padding: .35rem .7rem; border-radius: 8px; font-size: .74rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: .35rem; backdrop-filter: blur(6px);
+    }
+    .cert-badge {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .32rem .8rem; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan); font-size: .75rem; font-weight: 800; margin-bottom: .75rem;
+    }
+    .cert-details h3 { font-size: 1.45rem; font-weight: 800; margin-bottom: .5rem; }
+    .cert-details p { color: var(--muted); font-size: .92rem; margin-bottom: 1.1rem; }
+    .cert-meta-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: .65rem; margin-bottom: 1.1rem;
+    }
+    .meta-pill {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: .6rem .8rem;
+    }
+    .meta-pill small { display: block; font-size: .7rem; color: var(--muted); font-weight: 700; }
+    .meta-pill strong { font-size: .84rem; display: block; margin-top: .1rem; }
+
+    /* Lightbox Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9); z-index: 1000;
+      display: none; align-items: center; justify-content: center; padding: 1.5rem; cursor: zoom-out;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 920px; width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--cyan); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.45rem; transition: .22s; }
+    .card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+    .card h3 { font-size: 1.08rem; margin-bottom: .45rem; }
+    .card p { color: var(--muted); font-size: .88rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+    .tag { padding: .32rem .75rem; border-radius: 8px; background: rgba(139,92,246,.12); border: 1px solid rgba(139,92,246,.25); color: var(--cyan); font-size: .78rem; font-weight: 700; }
+
+    .step-item { display: flex; gap: .9rem; margin-bottom: 1rem; }
+    .step-item:last-child { margin-bottom: 0; }
+    .step-num { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-weight: 800; font-size: .82rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: .15rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
+    .tab { padding: .45rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; transition: .2s; }
+    .tab.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
+
+    .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; font-size: .75rem; font-weight: 800; color: var(--cyan); }
+    .lvl-pill { padding: .2rem .6rem; border-radius: 99px; background: rgba(56,189,248,.12); color: var(--cyan); font-size: .72rem; }
+    .btn-pair { display: flex; gap: .5rem; margin-top: .95rem; flex-wrap: wrap; }
+    .sm-btn { padding: .42rem .78rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: .78rem; font-weight: 700; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; transition: .2s; }
+    .sm-btn:hover { border-color: var(--primary); color: var(--cyan); }
+
+    input, textarea { width: 100%; padding: .78rem .95rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; margin: .35rem 0 .9rem; }
+    input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+    footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .84rem; }
+    #toast { position: fixed; bottom: 22px; right: 22px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: .65rem 1.15rem; border-radius: 10px; font-weight: 700; font-size: .85rem; opacity: 0; pointer-events: none; transition: .25s; z-index: 999; }
+    #toast.show { opacity: 1; transform: translateY(-4px); }
+
+    @media (max-width: 860px) {
+      .menu { display: none; }
+      .cert-showcase { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .cert-meta-grid { grid-template-columns: 1fr; }
+    }
+    @media print { nav, .cta-row, .tabs, .btn-pair, .zoom-hint, #contact, #toast, .modal { display: none !important; } body { background: #fff; color: #000; } .card, .bento-box, .cert-showcase { border: 1px solid #cbd5e1; background: #fff; } }
   </style>
 </head>
 <body>
   <nav>
     <div class="nav-wrap">
-      <a href="#home" class="logo">ZN<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#goal">Goal</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <a href="#" class="logo">
+        <span class="logo-badge">{ZN}</span>
+        <div class="logo-info">
+          <strong>Zeyad Nader</strong>
+          <span>ID: 26030207</span>
+        </div>
+      </a>
+      <ul class="menu">
+        <li><a href="#home" data-en="Overview" data-ar="الرئيسية">Overview</a></li>
+        <li><a href="#certifications" data-en="Cisco Certificate" data-ar="شهادة سيسكو">Cisco Certificate</a></li>
+        <li><a href="#bio" data-en="About Me" data-ar="نبذة عني">About Me</a></li>
+        <li><a href="#stack" data-en="Tools & Stack" data-ar="أدواتي">Tools & Stack</a></li>
+        <li><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+        <li><a href="#links" data-en="Accounts" data-ar="حساباتي">Accounts</a></li>
+        <li><a href="#contact" data-en="Contact" data-ar="تواصل معي">Contact</a></li>
       </ul>
+      <div class="controls">
+        <button class="c-btn accent" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+        <button class="c-btn" id="langBtn" onclick="toggleLang()">عربي</button>
+        <button class="c-btn" id="themeBtn" onclick="toggleTheme()"><i class="fa-solid fa-sun"></i></button>
+      </div>
     </div>
   </nav>
 
-  <header id="home" class="hero container">
-    <span class="badge">WELCOME TO MY PORTFOLIO</span>
-    <h1>Zeyad Nader Mohamady</h1>
-    <h3>Computer Science &amp; IT Student | Cisco Certified</h3>
-    <p>Passionate about software development, computer networking, and building practical technical solutions. Always learning, improving, and exploring modern technologies.</p>
-    <div class="quote">"Consistency and continuous learning turn ideas into real engineering."</div>
-    <div class="btns">
-      <a href="#projects" class="btn btn-primary">Explore My Work</a>
-      <a href="#contact" class="btn btn-outline">Contact Me</a>
-      <a href="https://www.linkedin.com/in/zeyad-nader-mohamady-292032284" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
-    </div>
-  </header>
-
-  <section id="about" class="container">
-    <span class="tag-top">GET TO KNOW ME</span>
-    <h2 class="title">About Me</h2>
-    <div class="card">
-      <p style="color:#e2e8f0; margin-bottom:1.5rem;">I am <strong>Zeyad Nader Mohamady</strong>, a Computer Science and Information Technology student at <strong>Innovation University (FCIT)</strong>. I focus on programming, computer networking, digital logic design, and web development, and earned a <strong>Cisco Networking Certification</strong>.</p>
-      <div class="grid" style="text-align:center;">
-        <div><div class="stat-num">02+</div><strong>Featured Projects</strong></div>
-        <div><div class="stat-num">Cisco</div><strong>Certified Networking</strong></div>
-        <div><div class="stat-num">06+</div><strong>Technical Skills</strong></div>
-        <div><div class="stat-num">FCIT</div><strong>Innovation University</strong></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="container">
-    <span class="tag-top">WHAT I CAN DO</span>
-    <h2 class="title">Skills &amp; Interests</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="num">01</span>
-        <h3>Technical Skills</h3>
-        <p>Programming, networking, and computing technologies I actively apply.</p>
-        <div class="pills">
-          <span class="pill">C++</span><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">Networking</span><span class="pill">Digital Logic</span><span class="pill">Git &amp; GitHub</span>
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img src="avatar.jpg" alt="Zeyad Nader" onerror="this.style.display='none';document.getElementById('znInit').style.display='flex';">
+          <span id="znInit" style="display:none;align-items:center;justify-content:center;width:100%;height:100%;">ZN</span>
         </div>
       </div>
-      <div class="card">
-        <span class="num">02</span>
-        <h3>Professional Skills</h3>
-        <p>Core strengths supporting effective teamwork and problem solving.</p>
-        <div class="pills">
-          <span class="pill">Problem Solving</span><span class="pill">Teamwork</span><span class="pill">Time Management</span><span class="pill">Communication</span>
+
+      <div class="id-chip"><i class="fa-solid fa-building-columns"></i> Innovation University (FCIT) • Student ID: 26030207</div>
+      <h1 data-en="Zeyad Nader Mohamadi" data-ar="زياد نادر محمدي">Zeyad Nader Mohamadi</h1>
+      <div class="hero-sub" data-en="Computer Science & IT Student • Cisco Certified" data-ar="طالب علوم الحاسب وتكنولوجيا المعلومات • معتمد من سيسكو">Computer Science & IT Student • Cisco Certified</div>
+      <p class="hero-desc" data-en="Building clean C++ solutions, mastering computer hardware & networking fundamentals, designing digital logic circuits, and prototyping smart Arduino systems at Innovation University." data-ar="أعمل على كتابة أكواد C++ منظمة، أساسيات الهاردوير والشبكات المعتمدة من سيسكو، تصميم الدوائر المنطقية الرقمية، وتطوير نماذج الأردوينو الذكية في جامعة الابتكار.">Building clean C++ solutions, mastering computer hardware & networking fundamentals, designing digital logic circuits, and prototyping smart Arduino systems at Innovation University.</p>
+
+      <div class="cta-row">
+        <a href="#certifications" class="btn primary"><i class="fa-solid fa-award"></i> <span data-en="View Cisco Certificate" data-ar="عرض شهادة سيسكو">View Cisco Certificate</span></a>
+        <a href="#projects" class="btn"><i class="fa-solid fa-folder-open"></i> <span data-en="Projects" data-ar="المشاريع">Projects</span></a>
+        <a href="https://wa.me/201017599470" target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span></a>
+      </div>
+
+      <div class="bento-4">
+        <div class="bento-box">
+          <div class="bento-ico"><i class="fa-solid fa-id-badge"></i></div>
+          <div><small data-en="Student ID" data-ar="الكود الجامعي">Student ID</small><strong>26030207</strong></div>
+        </div>
+        <div class="bento-box">
+          <div class="bento-ico"><i class="fa-solid fa-laptop-code"></i></div>
+          <div><small data-en="Faculty & Major" data-ar="الكلية والتخصص">Faculty & Major</small><strong>FCIT — Level 1</strong></div>
+        </div>
+        <div class="bento-box">
+          <div class="bento-ico"><i class="fa-solid fa-certificate"></i></div>
+          <div><small data-en="Certification" data-ar="الشهادات">Certification</small><strong>Cisco Hardware Basics</strong></div>
+        </div>
+        <div class="bento-box">
+          <div class="bento-ico"><i class="fa-solid fa-layer-group"></i></div>
+          <div><small data-en="Core Focus" data-ar="مجال التركيز">Core Focus</small><strong>C++ • Hardware • IoT</strong></div>
         </div>
       </div>
-      <div class="card">
-        <span class="num">03</span>
-        <h3>Areas of Interest</h3>
-        <p>Technology fields I am passionate about exploring and mastering.</p>
-        <div class="pills">
-          <span class="pill">Software Engineering</span><span class="pill">Network Infrastructure</span><span class="pill">Web Development</span><span class="pill">AI</span>
+    </section>
+
+    <!-- Sleek Cisco Certificate Showcase Section -->
+    <section id="certifications">
+      <span class="eyebrow" data-en="VERIFIED CREDENTIAL" data-ar="شهادة معتمدة">VERIFIED CREDENTIAL</span>
+      <h2 class="heading" data-en="Cisco Networking Academy Certification" data-ar="شهادة أكاديمية سيسكو للشبكات">Cisco Networking Academy Certification</h2>
+
+      <div class="cert-showcase">
+        <div class="cert-frame" onclick="openModal()" title="Click to enlarge certificate">
+          <img src="cisco-cert.jpg" alt="Cisco Computer Hardware Basics Certificate - Ziad Nader Mohamady Abdelateef">
+          <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> <span data-en="Click to Enlarge" data-ar="اضغط للتكبير">Click to Enlarge</span></span>
+        </div>
+
+        <div class="cert-details">
+          <span class="cert-badge"><i class="fa-solid fa-circle-check"></i> CISCO NETWORKING ACADEMY</span>
+          <h3 data-en="Computer Hardware Basics" data-ar="أساسيات مكونات الحاسب (Computer Hardware Basics)">Computer Hardware Basics</h3>
+          <p data-en="Successfully completed the official Cisco Networking Academy course offered through Innovation University. Gained hands-on knowledge of internal PC architecture (motherboards, CPUs, RAM, storage, and power units), system assembly, preventive maintenance, and hardware troubleshooting." data-ar="أتممت بنجاح كورس Computer Hardware Basics المعتمد من أكاديمية سيسكو للشبكات والمقدّم من جامعة الابتكار. شمل التدريب العملي بنية الحاسب الداخلية (اللوحة الأم، المعالج، الذاكرة، وحدات التخزين والطاقة)، تجميع الأجهزة، الصيانة الوقائية، وتشخيص الأعطال وحلها.">Successfully completed the official Cisco Networking Academy course offered through Innovation University. Gained hands-on knowledge of internal PC architecture (motherboards, CPUs, RAM, storage, and power units), system assembly, preventive maintenance, and hardware troubleshooting.</p>
+
+          <div class="cert-meta-grid">
+            <div class="meta-pill">
+              <small data-en="ISSUED THROUGH" data-ar="الجهة المانحة">ISSUED THROUGH</small>
+              <strong>Innovation University</strong>
+            </div>
+            <div class="meta-pill">
+              <small data-en="INSTRUCTOR" data-ar="المحاضر">INSTRUCTOR</small>
+              <strong>Dr. Eng. Ahmed Salama</strong>
+            </div>
+            <div class="meta-pill">
+              <small data-en="COMPLETION DATE" data-ar="تاريخ الإتمام">COMPLETION DATE</small>
+              <strong>05 Dec 2026</strong>
+            </div>
+            <div class="meta-pill">
+              <small data-en="CERTIFICATE ID" data-ar="رقم الشهادة">CERTIFICATE ID</small>
+              <strong style="font-size:.75rem;color:var(--cyan);">77f85a86-e3f1...417842</strong>
+            </div>
+          </div>
+
+          <div class="tags" style="margin-bottom:1rem;">
+            <span class="tag">PC Components</span>
+            <span class="tag">Hardware Assembly</span>
+            <span class="tag">Troubleshooting</span>
+            <span class="tag">Preventive Maintenance</span>
+          </div>
+
+          <div class="btn-pair" style="margin-top:0;">
+            <button class="sm-btn" onclick="openModal()"><i class="fa-solid fa-expand"></i> <span data-en="Full View" data-ar="عرض كامل">Full View</span></button>
+            <button class="sm-btn" onclick="copyTxt('77f85a86-e3f1-4e9c-85e4-b8d89f417842')"><i class="fa-regular fa-copy"></i> <span data-en="Copy Cert ID" data-ar="نسخ رقم الشهادة">Copy Cert ID</span></button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="projects" class="container">
-    <span class="tag-top">WHAT I'M WORKING ON</span>
-    <h2 class="title">Featured Projects</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="num">PROJECT 01</span>
-        <h3>C++ Console Applications Suite</h3>
-        <p>Structured C++ applications focusing on clean control flow, modular functions, data processing, and algorithmic problem solving.</p>
-        <div class="pills"><span class="pill">C++</span><span class="pill">Algorithms</span><span class="pill">Problem Solving</span></div>
-      </div>
-      <div class="card">
-        <span class="num">PROJECT 02</span>
-        <h3>Digital Logic &amp; Numbering System Design</h3>
-        <p>Design and analysis of binary, octal, and hexadecimal numbering systems alongside combinational logic circuits and truth tables.</p>
-        <div class="pills"><span class="pill">Digital Logic</span><span class="pill">Boolean Algebra</span><span class="pill">Binary Systems</span></div>
-      </div>
-    </div>
-  </section>
+    <section id="bio">
+      <span class="eyebrow" data-en="PROFILE & DIRECTION" data-ar="نبذة عني ومساري">PROFILE & DIRECTION</span>
+      <h2 class="heading" data-en="Who I Am & Academic Roadmap" data-ar="من أنا وخارطة الطريق الأكاديمية">Who I Am & Academic Roadmap</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fa-solid fa-user-astronaut" style="color:var(--cyan);"></i> Academic Background</h3>
+          <p style="margin-top:.65rem;" data-en="I am Zeyad Nader Mohamadi (ID: 26030207), a freshman at the Faculty of Computers and Information Technology (FCIT), Innovation University. Alongside earning my Cisco Computer Hardware Basics certification, I focus on writing concise C++ programs, solving digital logic problems, and building hardware prototypes." data-ar="أنا زياد نادر محمدي (كود جامعي: 26030207)، طالب بكلية الحاسبات وتكنولوجيا المعلومات بجامعة الابتكار. بجانب حصولي على شهادة سيسكو في أساسيات الهاردوير، أركز على البرمجة بلغة C++، التصميم المنطقي الرقمي، ومشاريع الأردوينو.">I am Zeyad Nader Mohamadi (ID: 26030207), a freshman at the Faculty of Computers and Information Technology (FCIT), Innovation University. Alongside earning my Cisco Computer Hardware Basics certification, I focus on writing concise C++ programs, solving digital logic problems, and building hardware prototypes.</p>
+          <div class="tags">
+            <span class="tag">#MinimalCleanCode</span>
+            <span class="tag">#CiscoCertified</span>
+            <span class="tag">#ProblemSolver</span>
+            <span class="tag">#FCIT_2026</span>
+          </div>
+        </div>
 
-  <section id="goal" class="container">
-    <span class="tag-top">WHERE I AM HEADING</span>
-    <h2 class="title">Career Goal</h2>
-    <div class="card">
-      <span class="num">VISION</span>
-      <h3>Aspiring Software &amp; Network Engineer</h3>
-      <p style="margin:0;">Building strong foundations in software engineering and enterprise networking to develop impactful real-world applications and scalable tech solutions.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="container">
-    <span class="tag-top">LET'S CONNECT</span>
-    <h2 class="title">Contact Me</h2>
-    <div class="contact-grid">
-      <div>
-        <a href="mailto:nm36662@gmail.com" class="c-link"><small>EMAIL</small><strong>nm36662@gmail.com ↗</strong></a>
-        <a href="https://www.linkedin.com/in/zeyad-nader-mohamady-292032284" target="_blank" class="c-link"><small>LINKEDIN</small><strong>Zeyad Nader Mohamady ↗</strong></a>
-        <a href="tel:+201017599470" class="c-link"><small>PHONE</small><strong>01017599470 ↗</strong></a>
-        <a href="https://wa.me/201017599470" target="_blank" class="c-link"><small>WHATSAPP</small><strong>Chat on WhatsApp ↗</strong></a>
+        <div class="card">
+          <h3 style="margin-bottom:1rem;"><i class="fa-solid fa-route" style="color:var(--secondary);"></i> Current Academic Milestones</h3>
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div><strong>C++ & Algorithmic Foundations</strong><p>Developing modular console applications and structured problem-solving habits.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div><strong>Hardware, Networking & Digital Logic</strong><p>Cisco hardware troubleshooting, hexadecimal systems, and Boolean logic circuits.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div><strong>Embedded Systems & Web</strong><p>Integrating sensors with Arduino and publishing live web portfolios on GitHub.</p></div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Send Me a Message</h3>
-        <form onsubmit="event.preventDefault(); window.location.href='mailto:nm36662@gmail.com?subject='+encodeURIComponent(this.sub.value+' - '+this.uname.value)+'&body='+encodeURIComponent(this.msg.value);">
-          <input name="uname" placeholder="Your Name" required />
-          <input name="sub" placeholder="Subject" required />
-          <textarea name="msg" rows="3" placeholder="Write your message here..." required></textarea>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message ↗</button>
+    </section>
+
+    <section id="stack">
+      <span class="eyebrow" data-en="WORKFLOW & SOFTWARE" data-ar="أدواتي البرمجية">WORKFLOW & SOFTWARE</span>
+      <h2 class="heading" data-en="Tools & Technologies" data-ar="الأدوات والتقنيات">Tools & Technologies</h2>
+      <div class="tabs">
+        <button class="tab active" onclick="filterTools('all', this)">All Tools</button>
+        <button class="tab" onclick="filterTools('code', this)">Programming & Web</button>
+        <button class="tab" onclick="filterTools('net', this)">Hardware & Logic</button>
+        <button class="tab" onclick="filterTools('hw', this)">Embedded & IoT</button>
+      </div>
+      <div class="grid-3">
+        <div class="card tool-card" data-cat="code"><div class="card-meta"><span>C++</span><span class="lvl-pill">Core Language</span></div><h3>C++ Development</h3><p>Writing concise, readable algorithms, control structures, and clean functions.</p></div>
+        <div class="card tool-card" data-cat="code"><div class="card-meta"><span>Git & GitHub</span><span class="lvl-pill">Version Control</span></div><h3>GitHub & Pages</h3><p>Managing repositories, tracking code commits, and deploying static websites.</p></div>
+        <div class="card tool-card" data-cat="code"><div class="card-meta"><span>Web Stack</span><span class="lvl-pill">Frontend</span></div><h3>HTML5, CSS3 & WordPress</h3><p>Creating responsive personal portfolios and structured web layouts.</p></div>
+        <div class="card tool-card" data-cat="net"><div class="card-meta"><span>Cisco NetAcad</span><span class="lvl-pill">Certified</span></div><h3>Computer Hardware & IT</h3><p>PC architecture, component diagnostics, assembly, and system maintenance.</p></div>
+        <div class="card tool-card" data-cat="net"><div class="card-meta"><span>Logic Design</span><span class="lvl-pill">CS Core</span></div><h3>Digital Logic & Hex</h3><p>Logic gates, truth tables, Boolean simplification, and multi-base conversions.</p></div>
+        <div class="card tool-card" data-cat="hw"><div class="card-meta"><span>Arduino UNO</span><span class="lvl-pill">Embedded</span></div><h3>Arduino Prototyping</h3><p>Controlling servo actuators and ultrasonic sensors using C/C++ sketches.</p></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <span class="eyebrow" data-en="PRACTICAL WORK" data-ar="تطبيقات عملية">PRACTICAL WORK</span>
+      <h2 class="heading" data-en="Featured University Projects" data-ar="أبرز المشاريع الجامعية">Featured University Projects</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-meta"><span>HARDWARE / ARDUINO</span><span class="lvl-pill">Prototype</span></div>
+          <h3>Automatic Smart Door System</h3>
+          <p>Designed an automated door prototype integrating an ultrasonic distance sensor and a micro servo motor powered via Arduino.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta"><span>CISCO NETACAD</span><span class="lvl-pill">Certified</span></div>
+          <h3>Computer Hardware Basics Lab</h3>
+          <p>Completed practical hardware diagnostics, PC assembly labs, and maintenance assessments certified by Cisco Networking Academy.</p>
+        </div>
+        <div class="card">
+          <div class="card-meta"><span>SOFTWARE & WEB</span><span class="lvl-pill">Live</span></div>
+          <h3>C++ & Digital Logic Portfolio</h3>
+          <p>Collection of concise C++ problem-solving scripts, Boolean circuit designs, and responsive web portfolios hosted on GitHub.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="links">
+      <span class="eyebrow" data-en="DIRECT ACCESS" data-ar="روابط سريعة">DIRECT ACCESS</span>
+      <h2 class="heading" data-en="Official Accounts & Contact" data-ar="الحسابات الرسمية والتواصل">Official Accounts & Contact</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-meta"><span><i class="fa-brands fa-github"></i> GITHUB</span></div>
+          <h3>@Zeyad-Nader19</h3>
+          <div class="btn-pair">
+            <a href="https://github.com/Zeyad-Nader19" target="_blank" class="sm-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</a>
+            <button class="sm-btn" onclick="copyTxt('https://github.com/Zeyad-Nader19')"><i class="fa-regular fa-copy"></i> Copy Link</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-meta"><span><i class="fa-brands fa-linkedin"></i> LINKEDIN</span></div>
+          <h3>Zeyad Nader Mohamady</h3>
+          <div class="btn-pair">
+            <a href="https://www.linkedin.com/in/zeyad-nader-mohamady-292032284/" target="_blank" class="sm-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</a>
+            <button class="sm-btn" onclick="copyTxt('https://www.linkedin.com/in/zeyad-nader-mohamady-292032284/')"><i class="fa-regular fa-copy"></i> Copy Link</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-meta"><span><i class="fa-solid fa-envelope"></i> EMAIL</span></div>
+          <h3>nm36662@gmail.com</h3>
+          <div class="btn-pair">
+            <a href="mailto:nm36662@gmail.com" class="sm-btn"><i class="fa-solid fa-paper-plane"></i> Send</a>
+            <button class="sm-btn" onclick="copyTxt('nm36662@gmail.com')"><i class="fa-regular fa-copy"></i> Copy Email</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-meta"><span><i class="fa-brands fa-whatsapp"></i> WHATSAPP</span></div>
+          <h3>+20 101 759 9470</h3>
+          <div class="btn-pair">
+            <a href="https://wa.me/201017599470" target="_blank" class="sm-btn"><i class="fa-brands fa-whatsapp"></i> Chat</a>
+            <button class="sm-btn" onclick="copyTxt('+201017599470')"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <span class="eyebrow" data-en="GET IN TOUCH" data-ar="تواصل مباشر">GET IN TOUCH</span>
+      <h2 class="heading" data-en="Send a Direct Message" data-ar="أرسل رسالة مباشرة">Send a Direct Message</h2>
+      <div class="card" style="max-width:680px;">
+        <form onsubmit="sendEmail(event)">
+          <input id="uName" placeholder="Your Name / الاسم" required>
+          <input id="uSub" placeholder="Subject / الموضوع" required>
+          <textarea id="uMsg" rows="3" placeholder="Your Message / رسالتك..." required></textarea>
+          <div style="display:flex;gap:.7rem;flex-wrap:wrap;">
+            <button type="submit" class="btn primary"><i class="fa-solid fa-envelope"></i> Send via Email</button>
+            <button type="button" class="btn" onclick="sendWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+          </div>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <footer>
-    <p>© 2026 Zeyad Nader Mohamady. All Rights Reserved. • <a href="#home">Back to Top ↑</a></p>
-  </footer>
+  <footer>Zeyad Nader Mohamadi (ID: 26030207) • FCIT — Innovation University</footer>
+  <div id="toast">Copied! ✓</div>
+
+  <!-- Full-Screen Certificate Viewer -->
+  <div id="certModal" class="modal" onclick="this.classList.remove('open')">
+    <img src="cisco-cert.jpg" alt="Cisco Certificate Full View">
+  </div>
+
+  <script>
+    let isAr = false;
+    function toggleLang() {
+      isAr = !isAr;
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = isAr ? 'English' : 'عربي';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      });
+    }
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      document.getElementById('themeBtn').innerHTML = isLight ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    }
+    function filterTools(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tool-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+    function copyTxt(val) {
+      navigator.clipboard.writeText(val);
+      const t = document.getElementById('toast');
+      t.textContent = isAr ? 'تم النسخ بنجاح! ✓' : 'Copied to clipboard! ✓';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+    function openModal() {
+      document.getElementById('certModal').classList.add('open');
+    }
+    function sendEmail(e) {
+      e.preventDefault();
+      location.href = `mailto:nm36662@gmail.com?subject=${encodeURIComponent(uSub.value + ' - ' + uName.value)}&body=${encodeURIComponent(uMsg.value)}`;
+    }
+    function sendWhatsApp() {
+      window.open(`https://wa.me/201017599470?text=${encodeURIComponent('Hi Zeyad, I am ' + (uName.value || '') + ': ' + (uMsg.value || ''))}`, '_blank');
+    }
+  </script>
 </body>
 </html>
